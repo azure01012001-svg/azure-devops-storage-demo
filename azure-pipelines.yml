@@ -1,0 +1,52 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+
+- task: TerraformInstaller@1
+  displayName: 'Install Terraform'
+  inputs:
+    terraformVersion: 'latest'
+
+- task: AzureCLI@2
+  displayName: 'Terraform Init'
+  inputs:
+    azureSubscription: 'bala'
+    scriptType: 'bash'
+    scriptLocation: 'inlineScript'
+    workingDirectory: '$(Build.SourcesDirectory)'
+    inlineScript: |
+      terraform init
+
+- task: AzureCLI@2
+  displayName: 'Terraform Validate'
+  inputs:
+    azureSubscription: 'bala'
+    scriptType: 'bash'
+    scriptLocation: 'inlineScript'
+    workingDirectory: '$(Build.SourcesDirectory)'
+    inlineScript: |
+      terraform validate
+
+- task: AzureCLI@2
+  displayName: 'Terraform Plan'
+  inputs:
+    azureSubscription: 'bala'
+    scriptType: 'bash'
+    workingDirectory: '$(Build.SourcesDirectory)'
+    scriptLocation: 'inlineScript'
+    inlineScript: |
+      terraform plan
+
+- task: AzureCLI@2
+  displayName: 'Terraform Apply'
+  inputs:
+    azureSubscription: 'bala'
+    scriptType: 'bash'
+    workingDirectory: '$(Build.SourcesDirectory)'
+    scriptLocation: 'inlineScript'
+    inlineScript: |
+      terraform apply -auto-approve
